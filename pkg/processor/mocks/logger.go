@@ -6,7 +6,7 @@ package mocks
 import (
 	"sync"
 
-	"github.com/umputun/ralphex/pkg/processor"
+	"github.com/umputun/ralphex/pkg/status"
 )
 
 // LoggerMock is a mock implementation of processor.Logger.
@@ -36,10 +36,10 @@ import (
 //			PrintRawFunc: func(format string, args ...any)  {
 //				panic("mock out the PrintRaw method")
 //			},
-//			PrintSectionFunc: func(section processor.Section)  {
+//			PrintSectionFunc: func(section status.Section)  {
 //				panic("mock out the PrintSection method")
 //			},
-//			SetPhaseFunc: func(phase processor.Phase)  {
+//			SetPhaseFunc: func(phase status.Phase)  {
 //				panic("mock out the SetPhase method")
 //			},
 //		}
@@ -71,10 +71,10 @@ type LoggerMock struct {
 	PrintRawFunc func(format string, args ...any)
 
 	// PrintSectionFunc mocks the PrintSection method.
-	PrintSectionFunc func(section processor.Section)
+	PrintSectionFunc func(section status.Section)
 
 	// SetPhaseFunc mocks the SetPhase method.
-	SetPhaseFunc func(phase processor.Phase)
+	SetPhaseFunc func(phase status.Phase)
 
 	// calls tracks calls to the methods.
 	calls struct {
@@ -122,12 +122,12 @@ type LoggerMock struct {
 		// PrintSection holds details about calls to the PrintSection method.
 		PrintSection []struct {
 			// Section is the section argument value.
-			Section processor.Section
+			Section status.Section
 		}
 		// SetPhase holds details about calls to the SetPhase method.
 		SetPhase []struct {
 			// Phase is the phase argument value.
-			Phase processor.Phase
+			Phase status.Phase
 		}
 	}
 	lockLogAnswer      sync.RWMutex
@@ -377,12 +377,12 @@ func (mock *LoggerMock) PrintRawCalls() []struct {
 }
 
 // PrintSection calls PrintSectionFunc.
-func (mock *LoggerMock) PrintSection(section processor.Section) {
+func (mock *LoggerMock) PrintSection(section status.Section) {
 	if mock.PrintSectionFunc == nil {
 		panic("LoggerMock.PrintSectionFunc: method is nil but Logger.PrintSection was just called")
 	}
 	callInfo := struct {
-		Section processor.Section
+		Section status.Section
 	}{
 		Section: section,
 	}
@@ -397,10 +397,10 @@ func (mock *LoggerMock) PrintSection(section processor.Section) {
 //
 //	len(mockedLogger.PrintSectionCalls())
 func (mock *LoggerMock) PrintSectionCalls() []struct {
-	Section processor.Section
+	Section status.Section
 } {
 	var calls []struct {
-		Section processor.Section
+		Section status.Section
 	}
 	mock.lockPrintSection.RLock()
 	calls = mock.calls.PrintSection
@@ -409,12 +409,12 @@ func (mock *LoggerMock) PrintSectionCalls() []struct {
 }
 
 // SetPhase calls SetPhaseFunc.
-func (mock *LoggerMock) SetPhase(phase processor.Phase) {
+func (mock *LoggerMock) SetPhase(phase status.Phase) {
 	if mock.SetPhaseFunc == nil {
 		panic("LoggerMock.SetPhaseFunc: method is nil but Logger.SetPhase was just called")
 	}
 	callInfo := struct {
-		Phase processor.Phase
+		Phase status.Phase
 	}{
 		Phase: phase,
 	}
@@ -429,10 +429,10 @@ func (mock *LoggerMock) SetPhase(phase processor.Phase) {
 //
 //	len(mockedLogger.SetPhaseCalls())
 func (mock *LoggerMock) SetPhaseCalls() []struct {
-	Phase processor.Phase
+	Phase status.Phase
 } {
 	var calls []struct {
-		Phase processor.Phase
+		Phase status.Phase
 	}
 	mock.lockSetPhase.RLock()
 	calls = mock.calls.SetPhase
